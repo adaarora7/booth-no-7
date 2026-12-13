@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Booth No. 7</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Chewy&family=Caveat:wght@600;700&family=Great+Vibes&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <!-- the ?v= number makes browsers fetch fresh files after a change: bump it each update -->
+  <link rel="stylesheet" href="style.css?v=12" />
+</head>
+<body>
+  <!-- SCREEN 1: the booth you click on -->
+  <section id="start-screen" class="screen active">
+    <div id="booth-front" class="booth">
+      <svg class="booth-art" viewBox="0 0 600 510" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <filter id="wobble" x="-5%" y="-5%" width="110%" height="110%">
+            <feTurbulence id="wobble-noise" type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="1" />
+            <feDisplacementMap in="SourceGraphic" scale="3.5" />
+          </filter>
+          <linearGradient id="interior" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#7a4a33" />
+            <stop offset="1" stop-color="#4a2a1d" />
+          </linearGradient>
+          <radialGradient id="lamp" cx=".5" cy="0" r=".9">
+            <stop offset="0" stop-color="#ffe7a3" stop-opacity=".6" />
+            <stop offset="1" stop-color="#ffe7a3" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#9aa1a9" />
+            <stop offset=".45" stop-color="#ffffff" />
+            <stop offset="1" stop-color="#8a9199" />
+          </linearGradient>
+          <clipPath id="door"><rect x="300" y="150" width="145" height="330" /></clipPath>
+        </defs>
+
+        <g filter="url(#wobble)" stroke-linecap="round" stroke-linejoin="round">
+          <!-- ground -->
+          <ellipse cx="300" cy="488" rx="290" ry="12" fill="#1c1917" opacity=".1" />
+
+          <!-- hanging sign -->
+          <g class="sign">
+            <line x1="120" y1="88" x2="120" y2="120" stroke="#1c1917" stroke-width="3" />
+            <line x1="320" y1="88" x2="320" y2="120" stroke="#1c1917" stroke-width="3" />
+            <rect x="50" y="10" width="340" height="82" rx="41" fill="#1f2a44" stroke="#1c1917" stroke-width="5" />
+            <rect x="62" y="22" width="316" height="58" rx="29" fill="none" stroke="#e8b923" stroke-width="3" stroke-dasharray="2 10" />
+          </g>
+
+          <!-- body -->
+          <rect x="20" y="130" width="560" height="350" rx="12" fill="#f7b9c4" stroke="#1c1917" stroke-width="5" />
+
+          <!-- doorway -->
+          <g clip-path="url(#door)">
+            <rect x="300" y="150" width="145" height="330" fill="url(#interior)" />
+            <rect x="300" y="150" width="145" height="220" fill="url(#lamp)" />
+            <rect x="300" y="428" width="18" height="18" fill="#f3e3c8" />
+          <rect x="318" y="428" width="18" height="18" fill="#b98a6a" />
+          <rect x="336" y="428" width="18" height="18" fill="#f3e3c8" />
+          <rect x="354" y="428" width="18" height="18" fill="#b98a6a" />
+          <rect x="372" y="428" width="18" height="18" fill="#f3e3c8" />
+          <rect x="390" y="428" width="18" height="18" fill="#b98a6a" />
+          <rect x="408" y="428" width="18" height="18" fill="#f3e3c8" />
+          <rect x="426" y="428" width="18" height="18" fill="#b98a6a" />
+          <rect x="444" y="428" width="1" height="18" fill="#f3e3c8" />
+          <rect x="300" y="446" width="18" height="18" fill="#b98a6a" />
+          <rect x="318" y="446" width="18" height="18" fill="#f3e3c8" />
+          <rect x="336" y="446" width="18" height="18" fill="#b98a6a" />
+          <rect x="354" y="446" width="18" height="18" fill="#f3e3c8" />
+          <rect x="372" y="446" width="18" height="18" fill="#b98a6a" />
+          <rect x="390" y="446" width="18" height="18" fill="#f3e3c8" />
+          <rect x="408" y="446" width="18" height="18" fill="#b98a6a" />
+          <rect x="426" y="446" width="18" height="18" fill="#f3e3c8" />
+          <rect x="444" y="446" width="1" height="18" fill="#b98a6a" />
+          <rect x="300" y="464" width="18" height="18" fill="#f3e3c8" />
+          <rect x="318" y="464" width="18" height="18" fill="#b98a6a" />
+          <rect x="336" y="464" width="18" height="18" fill="#f3e3c8" />
+          <rect x="354" y="464" width="18" height="18" fill="#b98a6a" />
+          <rect x="372" y="464" width="18" height="18" fill="#f3e3c8" />
+          <rect x="390" y="464" width="18" height="18" fill="#b98a6a" />
+          <rect x="408" y="464" width="18" height="18" fill="#f3e3c8" />
+          <rect x="426" y="464" width="18" height="18" fill="#b98a6a" />
+          <rect x="444" y="464" width="1" height="18" fill="#f3e3c8" />
+          </g>
+          <path d="M300 192 Q372 222 445 192" stroke="#1c1917" stroke-width="1.5" fill="none" />
+          <circle class="fairy" cx="318.0" cy="203.6" r="5" fill="#e8b923" stroke="#1c1917" stroke-width="1.5" />
+          <circle class="fairy" cx="336.1" cy="208.2" r="5" fill="#d64545" stroke="#1c1917" stroke-width="1.5" />
+          <circle class="fairy" cx="354.1" cy="211.1" r="5" fill="#fffaf0" stroke="#1c1917" stroke-width="1.5" />
+          <circle class="fairy" cx="372.2" cy="212.0" r="5" fill="#d6eef7" stroke="#1c1917" stroke-width="1.5" />
+          <circle class="fairy" cx="390.4" cy="211.1" r="5" fill="#e8b923" stroke="#1c1917" stroke-width="1.5" />
+          <circle class="fairy" cx="408.6" cy="208.2" r="5" fill="#d64545" stroke="#1c1917" stroke-width="1.5" />
+          <circle class="fairy" cx="426.8" cy="203.6" r="5" fill="#fffaf0" stroke="#1c1917" stroke-width="1.5" />
+          <!-- camera on back wall -->
+          <rect x="362" y="236" width="62" height="44" rx="12" fill="#fffaf0" stroke="#1c1917" stroke-width="3" />
+          <circle cx="393" cy="258" r="12" fill="#2b3a55" stroke="#1c1917" stroke-width="3" />
+          <circle cx="397" cy="254" r="3.5" fill="#fff" />
+          <circle cx="414" cy="244" r="3" fill="#d64545" />
+
+          <!-- stool -->
+          <ellipse cx="392" cy="470" rx="30" ry="7" fill="url(#chrome)" stroke="#1c1917" stroke-width="3" />
+          <rect x="386" y="380" width="12" height="88" fill="url(#chrome)" stroke="#1c1917" stroke-width="3" />
+          <ellipse cx="392" cy="432" rx="20" ry="5" fill="none" stroke="#1c1917" stroke-width="3" />
+          <path d="M352 364 h80 v14 a40 10 0 0 1 -80 0 z" fill="#b3122e" stroke="#1c1917" stroke-width="3" />
+          <ellipse cx="392" cy="364" rx="40" ry="11" fill="#e04b5c" stroke="#1c1917" stroke-width="3" />
+          <path d="M372 361 q20 -6 40 0" stroke="#fff" stroke-width="3" fill="none" opacity=".7" />
+
+          <!-- curtain rod + curtain -->
+          <line x1="294" y1="180" x2="451" y2="180" stroke="#1c1917" stroke-width="5" />
+          <circle cx="292" cy="180" r="6" fill="#e8b923" stroke="#1c1917" stroke-width="2.5" />
+          <circle cx="453" cy="180" r="6" fill="#e8b923" stroke="#1c1917" stroke-width="2.5" />
+          <g class="curtain">
+            <path d="M300 180 L356 180 C350 240 360 290 344 340 C334 380 352 430 340 480 L300 480 Z"
+                  fill="#c8102e" stroke="#1c1917" stroke-width="4" />
+            <circle cx="314" cy="223" r="3" fill="#fffaf0" />
+            <circle cx="319" cy="238" r="3" fill="#fffaf0" />
+            <circle cx="308" cy="305" r="3" fill="#fffaf0" />
+            <circle cx="337" cy="415" r="3" fill="#fffaf0" />
+            <circle cx="332" cy="256" r="3" fill="#fffaf0" />
+            <circle cx="324" cy="271" r="3" fill="#fffaf0" />
+            <circle cx="312" cy="224" r="3" fill="#fffaf0" />
+            <circle cx="313" cy="450" r="3" fill="#fffaf0" />
+            <circle cx="334" cy="417" r="3" fill="#fffaf0" />
+            <circle cx="333" cy="248" r="3" fill="#fffaf0" />
+            <circle cx="317" cy="367" r="3" fill="#fffaf0" />
+            <circle cx="331" cy="430" r="3" fill="#fffaf0" />
+            <circle cx="336" cy="219" r="3" fill="#fffaf0" />
+            <circle cx="327" cy="380" r="3" fill="#fffaf0" />
+            <circle cx="323" cy="244" r="3" fill="#fffaf0" />
+            <circle cx="322" cy="220" r="3" fill="#fffaf0" />
+            <path d="M314 183 C318 260 308 370 316 478" stroke="#8f0b20" stroke-width="3" fill="none" />
+            <path d="M328 183 C334 260 322 370 328 478" stroke="#8f0b20" stroke-width="3" fill="none" />
+            <!-- bow -->
+            <path d="M300 338 C318 342 332 344 346 340" stroke="#e8b923" stroke-width="6" fill="none" />
+            <path d="M346 340 q-18 -18 -4 -22 q10 0 4 22 q18 -18 22 -4 q0 10 -22 4" fill="#e8b923" stroke="#1c1917" stroke-width="2.5" />
+            <path d="M346 340 l-6 18 M346 340 l8 16" stroke="#e8b923" stroke-width="5" />
+            <circle cx="346" cy="340" r="4" fill="#e8b923" stroke="#1c1917" stroke-width="2" />
+          </g>
+
+          <!-- dividers -->
+          <line x1="300" y1="150" x2="300" y2="480" stroke="#1c1917" stroke-width="5" />
+          <line x1="445" y1="150" x2="445" y2="480" stroke="#1c1917" stroke-width="5" />
+
+          <!-- awning -->
+          <rect x="10.0" y="118" width="41.4" height="32" fill="#d64545" />
+          <path d="M10.0 150 a20.7 16.6 0 0 0 41.4 0" fill="#d64545" stroke="#1c1917" stroke-width="4" />
+          <rect x="51.4" y="118" width="41.4" height="32" fill="#fffaf0" />
+          <path d="M51.4 150 a20.7 16.6 0 0 0 41.4 0" fill="#fffaf0" stroke="#1c1917" stroke-width="4" />
+          <rect x="92.9" y="118" width="41.4" height="32" fill="#d64545" />
+          <path d="M92.9 150 a20.7 16.6 0 0 0 41.4 0" fill="#d64545" stroke="#1c1917" stroke-width="4" />
+          <rect x="134.3" y="118" width="41.4" height="32" fill="#fffaf0" />
+          <path d="M134.3 150 a20.7 16.6 0 0 0 41.4 0" fill="#fffaf0" stroke="#1c1917" stroke-width="4" />
+          <rect x="175.7" y="118" width="41.4" height="32" fill="#d64545" />
+          <path d="M175.7 150 a20.7 16.6 0 0 0 41.4 0" fill="#d64545" stroke="#1c1917" stroke-width="4" />
+          <rect x="217.1" y="118" width="41.4" height="32" fill="#fffaf0" />
+          <path d="M217.1 150 a20.7 16.6 0 0 0 41.4 0" fill="#fffaf0" stroke="#1c1917" stroke-width="4" />
+          <rect x="258.6" y="118" width="41.4" height="32" fill="#d64545" />
+          <path d="M258.6 150 a20.7 16.6 0 0 0 41.4 0" fill="#d64545" stroke="#1c1917" stroke-width="4" />
+          <rect x="300.0" y="118" width="41.4" height="32" fill="#fffaf0" />
+          <path d="M300.0 150 a20.7 16.6 0 0 0 41.4 0" fill="#fffaf0" stroke="#1c1917" stroke-width="4" />
+          <rect x="341.4" y="118" width="41.4" height="32" fill="#d64545" />
+          <path d="M341.4 150 a20.7 16.6 0 0 0 41.4 0" fill="#d64545" stroke="#1c1917" stroke-width="4" />
+          <rect x="382.9" y="118" width="41.4" height="32" fill="#fffaf0" />
+          <path d="M382.9 150 a20.7 16.6 0 0 0 41.4 0" fill="#fffaf0" stroke="#1c1917" stroke-width="4" />
+          <rect x="424.3" y="118" width="41.4" height="32" fill="#d64545" />
+          <path d="M424.3 150 a20.7 16.6 0 0 0 41.4 0" fill="#d64545" stroke="#1c1917" stroke-width="4" />
+          <rect x="465.7" y="118" width="41.4" height="32" fill="#fffaf0" />
+          <path d="M465.7 150 a20.7 16.6 0 0 0 41.4 0" fill="#fffaf0" stroke="#1c1917" stroke-width="4" />
+          <rect x="507.1" y="118" width="41.4" height="32" fill="#d64545" />
+          <path d="M507.1 150 a20.7 16.6 0 0 0 41.4 0" fill="#d64545" stroke="#1c1917" stroke-width="4" />
+          <rect x="548.6" y="118" width="41.4" height="32" fill="#fffaf0" />
+          <path d="M548.6 150 a20.7 16.6 0 0 0 41.4 0" fill="#fffaf0" stroke="#1c1917" stroke-width="4" />
+          <rect x="10" y="118" width="580" height="32" fill="none" stroke="#1c1917" stroke-width="5" rx="4" />
+
+          <!-- featured strips window -->
+          <rect x="52" y="194" width="216" height="128" rx="14" fill="#fffaf0" stroke="#1c1917" stroke-width="5" />
+          <rect x="64" y="206" width="192" height="104" rx="8" fill="#2a3a5c" stroke="#1c1917" stroke-width="3" />
+          <g class="strips">
+            <g transform="translate(78 214) rotate(-7 13 44)"><rect width="26" height="88" rx="2" fill="#fff" stroke="#1c1917" stroke-width="1.5" /><rect x="3" y="3" width="20" height="18" rx="2" fill="#f4a261" /><rect x="3" y="24" width="20" height="18" rx="2" fill="#e76f51" /><rect x="3" y="45" width="20" height="18" rx="2" fill="#f4a261" /><rect x="3" y="66" width="20" height="18" rx="2" fill="#e9c46a" /></g>
+            <g transform="translate(112 217) rotate(4 13 44)"><rect width="26" height="88" rx="2" fill="#fff" stroke="#1c1917" stroke-width="1.5" /><rect x="3" y="3" width="20" height="18" rx="2" fill="#8d99ae" /><rect x="3" y="24" width="20" height="18" rx="2" fill="#5c677d" /><rect x="3" y="45" width="20" height="18" rx="2" fill="#8d99ae" /><rect x="3" y="66" width="20" height="18" rx="2" fill="#2b2d42" /></g>
+            <g transform="translate(146 214) rotate(-2 13 44)"><rect width="26" height="88" rx="2" fill="#fff" stroke="#1c1917" stroke-width="1.5" /><rect x="3" y="3" width="20" height="18" rx="2" fill="#f7b9c4" /><rect x="3" y="24" width="20" height="18" rx="2" fill="#e5989b" /><rect x="3" y="45" width="20" height="18" rx="2" fill="#f7b9c4" /><rect x="3" y="66" width="20" height="18" rx="2" fill="#d64545" /></g>
+            <g transform="translate(180 217) rotate(6 13 44)"><rect width="26" height="88" rx="2" fill="#fff" stroke="#1c1917" stroke-width="1.5" /><rect x="3" y="3" width="20" height="18" rx="2" fill="#90be6d" /><rect x="3" y="24" width="20" height="18" rx="2" fill="#43aa8b" /><rect x="3" y="45" width="20" height="18" rx="2" fill="#90be6d" /><rect x="3" y="66" width="20" height="18" rx="2" fill="#577590" /></g>
+            <g transform="translate(214 214) rotate(-5 13 44)"><rect width="26" height="88" rx="2" fill="#fff" stroke="#1c1917" stroke-width="1.5" /><rect x="3" y="3" width="20" height="18" rx="2" fill="#e9c46a" /><rect x="3" y="24" width="20" height="18" rx="2" fill="#d6eef7" /><rect x="3" y="45" width="20" height="18" rx="2" fill="#f7b9c4" /><rect x="3" y="66" width="20" height="18" rx="2" fill="#8fb6d8" /></g>
+          </g>
+          <!-- arrow to the strips -->
+          <path d="M214 390 c-22 -4 -28 -28 -8 -34 c16 -4 14 20 -2 16 c-12 -4 -10 -22 -4 -34" stroke="#1c1917" stroke-width="2.5" fill="none" />
+          <path d="M194 344 l6 -8 l5 9" stroke="#1c1917" stroke-width="2.5" fill="none" />
+
+          <!-- coin slot + strip slot -->
+          <rect x="104" y="348" width="52" height="34" rx="10" fill="#fffaf0" stroke="#1c1917" stroke-width="4" />
+          <path d="M130 372 c-10 -7 -10 -14 -4 -15 c3 0 4 2 4 4 c0 -2 1 -4 4 -4 c6 1 6 8 -4 15 z" fill="#d64545" stroke="#1c1917" stroke-width="1.5" />
+          <rect x="104" y="390" width="52" height="64" rx="10" fill="#fffaf0" stroke="#1c1917" stroke-width="4" />
+          <rect x="114" y="401" width="32" height="6" rx="3" fill="#1c1917" />
+          <rect x="118" y="409" width="24" height="34" rx="2" fill="#fff" stroke="#1c1917" stroke-width="2" />
+          <rect x="121" y="412" width="18" height="12" rx="2" fill="#f4a261" />
+          <rect x="121" y="427" width="18" height="12" rx="2" fill="#8d99ae" />
+
+          <!-- oval mirror -->
+          <ellipse cx="512" cy="292" rx="48" ry="78" fill="#1f2a44" stroke="#1c1917" stroke-width="5" />
+          <ellipse cx="512" cy="292" rx="36" ry="65" fill="#d6eef7" stroke="#1c1917" stroke-width="3" />
+          <path d="M490 262 l14 -16 M492 282 l20 -24" stroke="#fff" stroke-width="5" />
+          <path class="glint" d="M530 323 Q530 330 537 330 Q530 330 530 337 Q530 330 523 330 Q530 330 530 323 Z" fill="#fff" stroke="#1c1917" stroke-width="2" stroke-linejoin="round" />
+
+          <!-- doodles -->
+          <path class="tiny" d="M282 193 Q282 200 289 200 Q282 200 282 207 Q282 200 275 200 Q282 200 282 193 Z" fill="#fffaf0" stroke="#1c1917" stroke-width="2" stroke-linejoin="round" />
+          <path class="tiny" d="M40 339 Q40 345 46 345 Q40 345 40 351 Q40 345 34 345 Q40 345 40 339 Z" fill="#fffaf0" stroke="#1c1917" stroke-width="2" stroke-linejoin="round" />
+          <path class="tiny" d="M270 447 Q270 455 278 455 Q270 455 270 463 Q270 455 262 455 Q270 455 270 447 Z" fill="#e8b923" stroke="#1c1917" stroke-width="2" stroke-linejoin="round" />
+          <path class="tiny" d="M470 438 Q470 445 477 445 Q470 445 470 452 Q470 445 463 445 Q470 445 470 438 Z" fill="#fffaf0" stroke="#1c1917" stroke-width="2" stroke-linejoin="round" />
+          <path class="tiny" d="M565 374 Q565 380 571 380 Q565 380 565 386 Q565 380 559 380 Q565 380 565 374 Z" fill="#e8b923" stroke="#1c1917" stroke-width="2" stroke-linejoin="round" />
+          <path class="tiny" d="M100 445 Q100 450 105 450 Q100 450 100 455 Q100 450 95 450 Q100 450 100 445 Z" fill="#fffaf0" stroke="#1c1917" stroke-width="2" stroke-linejoin="round" />
+          <g><path d="M22 492 q-6 -21.0 -3.0 -42" stroke="#5fae7b" stroke-width="4" fill="none" stroke-linecap="round" /><path d="M10.0 450 q0 -16 9 -18 q9 2 9 18 q-9 7 -18 0 z" fill="#d64545" stroke="#1c1917" stroke-width="2.5" /><ellipse cx="16" cy="475.2" rx="8" ry="3.5" fill="#7fcf98" stroke="#1c1917" stroke-width="1.5" transform="rotate(-30 16 475.2)" /></g>
+          <g><path d="M40 494 q4 -28.0 2.0 -56" stroke="#5fae7b" stroke-width="4" fill="none" stroke-linecap="round" /><path d="M33.0 438 q0 -16 9 -18 q9 2 9 18 q-9 7 -18 0 z" fill="#e8b923" stroke="#1c1917" stroke-width="2.5" /><ellipse cx="34" cy="471.6" rx="8" ry="3.5" fill="#7fcf98" stroke="#1c1917" stroke-width="1.5" transform="rotate(-30 34 471.6)" /></g>
+          <g><path d="M58 492 q8 -19.0 4.0 -38" stroke="#5fae7b" stroke-width="4" fill="none" stroke-linecap="round" /><path d="M53.0 454 q0 -16 9 -18 q9 2 9 18 q-9 7 -18 0 z" fill="#f7b9c4" stroke="#1c1917" stroke-width="2.5" /><ellipse cx="52" cy="476.8" rx="8" ry="3.5" fill="#7fcf98" stroke="#1c1917" stroke-width="1.5" transform="rotate(-30 52 476.8)" /></g>
+          <g><path d="M548 492 q-8 -20.0 -4.0 -40" stroke="#5fae7b" stroke-width="4" fill="none" stroke-linecap="round" /><path d="M535.0 452 q0 -16 9 -18 q9 2 9 18 q-9 7 -18 0 z" fill="#f4a261" stroke="#1c1917" stroke-width="2.5" /><ellipse cx="542" cy="476.0" rx="8" ry="3.5" fill="#7fcf98" stroke="#1c1917" stroke-width="1.5" transform="rotate(-30 542 476.0)" /></g>
+          <g><path d="M566 494 q2 -27.0 1.0 -54" stroke="#5fae7b" stroke-width="4" fill="none" stroke-linecap="round" /><path d="M558.0 440 q0 -16 9 -18 q9 2 9 18 q-9 7 -18 0 z" fill="#d64545" stroke="#1c1917" stroke-width="2.5" /><ellipse cx="560" cy="472.4" rx="8" ry="3.5" fill="#7fcf98" stroke="#1c1917" stroke-width="1.5" transform="rotate(-30 560 472.4)" /></g>
+          <g><path d="M582 492 q6 -18.0 3.0 -36" stroke="#5fae7b" stroke-width="4" fill="none" stroke-linecap="round" /><path d="M576.0 456 q0 -16 9 -18 q9 2 9 18 q-9 7 -18 0 z" fill="#e8b923" stroke="#1c1917" stroke-width="2.5" /><ellipse cx="576" cy="477.6" rx="8" ry="3.5" fill="#7fcf98" stroke="#1c1917" stroke-width="1.5" transform="rotate(-30 576 477.6)" /></g>
+          <path class="sparkle" d="M22 26 Q22 40 36 40 Q22 40 22 54 Q22 40 8 40 Q22 40 22 26 Z" fill="#e8b923" stroke="#1c1917" stroke-width="2" stroke-linejoin="round" />
+          <path class="sparkle" d="M420 18 Q420 28 430 28 Q420 28 420 38 Q420 28 410 28 Q420 28 420 18 Z" fill="#d64545" stroke="#1c1917" stroke-width="2" stroke-linejoin="round" />
+          <path class="sparkle" d="M470 54 Q470 70 486 70 Q470 70 470 86 Q470 70 454 70 Q470 70 470 54 Z" fill="#f7b9c4" stroke="#1c1917" stroke-width="2" stroke-linejoin="round" />
+          <path class="sparkle" d="M560 19 Q560 30 571 30 Q560 30 560 41 Q560 30 549 30 Q560 30 560 19 Z" fill="#e8b923" stroke="#1c1917" stroke-width="2" stroke-linejoin="round" />
+          <path class="sparkle" d="M590 87 Q590 95 598 95 Q590 95 590 103 Q590 95 582 95 Q590 95 590 87 Z" fill="#d6eef7" stroke="#1c1917" stroke-width="2" stroke-linejoin="round" />
+          <path class="sparkle" d="M8 91 Q8 100 17 100 Q8 100 8 109 Q8 100 -1 100 Q8 100 8 91 Z" fill="#d64545" stroke="#1c1917" stroke-width="2" stroke-linejoin="round" />
+        </g>
+
+        <!-- text stays crisp -->
+        <text class="sign-text" x="220" y="66" text-anchor="middle">booth no. 7</text>
+        <text class="note-text" x="226" y="412" transform="rotate(-8 226 412)">fresh strips!</text>
+      </svg>
+      <button id="start-btn" class="booth-label" aria-label="Start clicking at Booth No. 7">start clicking <span aria-hidden="true">♡</span></button>
+    </div>
+    <div class="floaties" aria-hidden="true"></div>
+  </section>
+
+  <!-- SCREEN 2: inside the booth -->
+  <!-- PICK: which booth do you want? -->
+  <section id="pick-screen" class="screen">
+    <div class="floaties" aria-hidden="true"></div>
+
+    <header class="booth-top">
+      <button id="pick-back" class="tag-btn">← back outside</button>
+    </header>
+
+    <h1 class="custom-title pick-title">pick your booth <span aria-hidden="true">✦</span></h1>
+
+    <div class="layouts" id="layouts">
+      <button class="layout-card" data-frames="3" data-prints="1">
+        <div class="layout-pics"><img alt="" /></div>
+        <span class="layout-name">3 poses</span>
+      </button>
+      <button class="layout-card" data-frames="4" data-prints="1">
+        <div class="layout-pics"><img alt="" /></div>
+        <span class="layout-name">4 poses</span>
+      </button>
+      <button class="layout-card" data-frames="3" data-prints="2">
+        <div class="layout-pics"><img alt="" /><img alt="" /></div>
+        <span class="layout-name">6 poses</span>
+      </button>
+      <button class="layout-card" data-frames="4" data-prints="2">
+        <div class="layout-pics"><img alt="" /><img alt="" /></div>
+        <span class="layout-name">8 poses</span>
+      </button>
+      <button class="layout-card ld-card-btn" data-frames="4" data-prints="2" data-mode="ld">
+        <div class="layout-pics"><img alt="" /><img alt="" /></div>
+        <span class="layout-name">long distance 💌</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- LONG DISTANCE: send your half / accept an invite -->
+  <section id="ld-screen" class="screen">
+    <div class="floaties" aria-hidden="true"></div>
+
+    <header class="booth-top">
+      <button id="ld-back" class="tag-btn">← booth no. 7</button>
+    </header>
+
+    <div class="ld-box">
+      <div class="ld-state" data-state="busy" hidden>
+        <h1 class="custom-title ld-title" id="ld-busy-title">one sec…</h1>
+        <p class="ld-text ld-dots">💌</p>
+      </div>
+
+      <div class="ld-state" data-state="share" hidden>
+        <h1 class="custom-title ld-title">send it to your friend 💌</h1>
+        <p class="ld-text">your 4 photos are saved! send this link to your friend. they'll take the other 4, then you both get the strips.</p>
+        <div class="ld-link">
+          <input id="ld-link" class="caption-input" type="text" readonly aria-label="Booth link" />
+          <button id="ld-copy" class="pill">copy</button>
+        </div>
+        <button id="ld-share" class="pill print-pill" hidden>share link ↗</button>
+        <button id="ld-check" class="pill ghost">are they done? ↻</button>
+        <p id="ld-wait-msg" class="ld-text ld-small" aria-live="polite"></p>
+        <p class="ld-text ld-small">keep this link! open it again any time to see if your friend has finished.</p>
+      </div>
+
+      <div class="ld-state" data-state="invite" hidden>
+        <h1 class="custom-title ld-title">you've got a booth invite 💌</h1>
+        <p class="ld-text">your friend already took 4 photos. step inside and take the other 4, then your strips print together.</p>
+        <div class="ld-friend-pics" id="ld-friend-pics"></div>
+        <button id="ld-join" class="pill print-pill">step inside →</button>
+      </div>
+
+      <div class="ld-state" data-state="error" hidden>
+        <h1 class="custom-title ld-title">uh oh!</h1>
+        <p id="ld-error-msg" class="ld-text"></p>
+        <button id="ld-retry" class="pill print-pill">try again</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="booth-screen" class="screen">
+    <div class="floaties" aria-hidden="true"></div>
+
+    <header class="booth-top">
+      <button id="back-btn" class="tag-btn">← change booth</button>
+    </header>
+
+    <div class="booth-room">
+      <!-- the machine -->
+      <div class="machine">
+        <div class="cam-panel">
+          <div class="awning-strip" aria-hidden="true"></div>
+          <div class="lens-row" aria-hidden="true">
+            <span class="rec-light"></span>
+            <span class="lens"><span class="lens-glint"></span></span>
+            <span class="look-here">look here!</span>
+          </div>
+
+          <div class="screen-frame" id="screen-frame-el">
+            <div class="camera-wrap">
+              <video id="video" autoplay playsinline muted></video>
+              <canvas id="sticker-layer" class="sticker-layer" aria-hidden="true"></canvas>
+              <div id="countdown" class="countdown" aria-live="polite"></div>
+              <div class="shutter-lids" id="shutter" aria-hidden="true"><i></i><i></i></div>
+              <div id="flash" class="flash"></div>
+              <div id="pose-tag" class="pose-tag"></div>
+              <div id="camera-error" class="camera-error" hidden>
+                <p class="err-title">uh oh, no camera!</p>
+                <p class="small">Allow camera access in your browser, then try again.</p>
+                <button id="retry-camera" class="pill">try again</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="cam-controls">
+            <div class="shot-lights" id="shot-lights" aria-hidden="true"></div>
+            <button id="shoot-btn" class="click-btn" disabled>click!</button>
+            <p class="space-hint">or press space</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- the shots you've taken -->
+      <div class="side-col">
+        <aside class="shots-panel">
+          <h2 class="shots-title" id="shots-title">your shots</h2>
+          <ol class="shots" id="shots"></ol>
+          <button id="retake-all" class="pill ghost small-pill" disabled>↺ retake all</button>
+          <button id="next-btn" class="pill print-pill" disabled>next →</button>
+        </aside>
+
+        <!-- face stickers: pick as many as you like -->
+        <aside class="sticker-panel">
+          <div class="sticker-head">
+            <h2 class="sticker-title">stickers</h2>
+            <button id="sticker-clear" class="sticker-clear" hidden>clear</button>
+          </div>
+          <div class="sticker-grid" id="sticker-grid" role="group" aria-label="face stickers"></div>
+          <p class="sticker-status" id="sticker-status" aria-live="polite"></p>
+        </aside>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- SCREEN 3: customise your strip -->
+  <section id="custom-screen" class="screen">
+    <div class="floaties" aria-hidden="true"></div>
+
+    <header class="booth-top">
+      <button id="custom-back" class="tag-btn">← back to booth</button>
+    </header>
+
+    <h1 class="custom-title">make it yours <span aria-hidden="true">✦</span></h1>
+
+    <div class="custom-room">
+      <!-- your strip, sitting in the printer -->
+      <div class="printer">
+        <div class="printer-head">
+          <p class="printer-label">prints</p>
+          <span id="print-light" class="print-light"></span>
+          <div class="slot"></div>
+        </div>
+        <div class="tray">
+          <div id="strip-out" class="strip-out">
+            <img class="strip-img" alt="Your first photo strip" />
+            <img class="strip-img" alt="Your second photo strip" />
+          </div>
+        </div>
+      </div>
+
+      <!-- customise options -->
+      <aside class="custom-panel">
+        <div class="opt">
+          <h3>strip design <span id="design-name" class="opt-value"></span></h3>
+          <div class="designs" id="designs" role="radiogroup" aria-label="Strip design"></div>
+        </div>
+        <div class="opt">
+          <h3>strip colour <span id="colour-name" class="opt-value"></span></h3>
+          <div class="swatches" id="swatches" role="radiogroup" aria-label="Strip colour"></div>
+        </div>
+        <div class="opt">
+          <h3>photo filter</h3>
+          <div class="chips" id="filters" role="radiogroup" aria-label="Photo filter"></div>
+        </div>
+        <div class="opt">
+          <h3>caption</h3>
+          <input id="caption" class="caption-input" type="text" maxlength="20" value="Booth No. 7" autocomplete="off" spellcheck="false" />
+        </div>
+        <!-- more customise options go here later -->
+
+        <p id="print-status" class="print-status" hidden>printing your strips… <span aria-hidden="true">✦</span></p>
+        <div id="print-actions" class="print-actions" hidden>
+          <a id="download-btn" class="pill" download="booth-no-7-strips.png">download ↓</a>
+          <button id="gif-btn" class="pill">gif ↓</button>
+          <button id="share-btn" class="pill pink">qr code ▦</button>
+          <button id="again-btn" class="pill ghost">new strip</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <canvas id="capture-canvas" hidden></canvas>
+  <!-- scan-to-phone popup -->
+  <dialog id="share-dialog" class="share-dialog" aria-labelledby="share-title">
+    <div class="share-card">
+      <button id="share-close" class="share-close" aria-label="Close">✕</button>
+      <h2 id="share-title">scan to save ✦</h2>
+      <div data-state="busy"><p class="share-note">saving your strip online…</p></div>
+      <div data-state="ready" hidden>
+        <p class="share-note">point your phone camera at a code, then press and hold the picture to save it</p>
+        <div class="qr-row">
+          <figure><canvas id="qr-strip" width="200" height="200"></canvas><figcaption>photo strip</figcaption></figure>
+          <figure><canvas id="qr-gif" width="200" height="200"></canvas><figcaption>gif</figcaption></figure>
+        </div>
+      </div>
+      <div data-state="error" hidden>
+        <p id="share-error" class="share-note"></p>
+        <button id="share-retry" class="pill">try again</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="config.js?v=12"></script>
+  <script src="strips.js?v=12"></script>
+  <script src="filters.js?v=12"></script>
+  <script src="app.js?v=12"></script>
+  <script src="longdistance.js?v=12"></script>
+  <script src="stickers.js?v=12"></script>
+  <script src="share.js?v=13"></script>
+</body>
+</html>
