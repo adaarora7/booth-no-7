@@ -331,6 +331,7 @@ async function buildStrips() {
 
 // The two strips side by side on a see-through background, like a real booth print
 function pairImage([a, b], gap = 40) {
+  if (a === b) return a.toDataURL("image/png"); // 3 or 4 poses: both prints are the same, so save just one strip
   const c = document.createElement("canvas");
   c.width = a.width + b.width + gap;
   c.height = Math.max(a.height, b.height);
